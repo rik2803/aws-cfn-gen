@@ -15,6 +15,7 @@
 set -euo pipefail
 
 BRANCH=master
+GH_ACCOUNT=rik2803
 
 die() { echo "ERROR: $*" >&2; exit 1; }
 
@@ -39,6 +40,11 @@ cd "$(git rev-parse --show-toplevel)"
 
 # In a dry run, report failed checks but carry on
 check() { if [[ "${dry_run}" == yes ]]; then echo "WARNING: $*" >&2; else die "$*"; fi; }
+
+# Ask GitHub, so that a GH_TOKEN overriding the gh login is taken into account
+account="$(gh api user --jq .login)" || account="unknown"
+[[ "${account}" == "${GH_ACCOUNT}" ]] ||
+  check "gh uses account ${account}, not ${GH_ACCOUNT} (try: gh auth switch --user ${GH_ACCOUNT})"
 
 [[ "$(git branch --show-current)" == "${BRANCH}" ]] || check "Not on branch ${BRANCH}"
 [[ -z "$(git status --porcelain --untracked-files=no)" ]] || check "There are uncommitted changes"
