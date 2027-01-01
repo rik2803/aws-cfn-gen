@@ -110,33 +110,6 @@ Resources:
     Properties:
       ClusterName: "ecs-{{ project }}"
 
-{% if lambda_s3_keys is defined and lambda_s3_keys.LambdaCumulativeReservationMetricS3Key is defined %}
-{%   set LambdaCumulativeReservationMetricS3Key = lambda_s3_keys.LambdaCumulativeReservationMetricS3Key %}
-{% else %}
-{%   set LambdaCumulativeReservationMetricS3Key = "aws-lambda-ecs-cumulative-cpu-and-memory-reservation-metric-936738431dcb1903564972e25763be8ec286bca5.zip" %}
-{% endif %}
-
-  LambdaCumulativeReservationMetric:
-    Type: AWS::Lambda::Function
-    Properties:
-      Handler: ecs-cumulative-cpu-and-memory-reservation-metric.lambda_handler
-      Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/LambdaCloudWatchAndECSListExecutionRole"
-      Environment:
-        Variables:
-          ECS_CLUSTER_NAME: "ecs-{{ project }}"
-      Code:
-        S3Bucket: "{{ lambda_function_bucket_name }}"
-        S3Key: "{{ LambdaCumulativeReservationMetricS3Key }}"
-      Runtime: python3.12
-
-  LambdaPermissionCumulativeReservationMetric:
-    Type: AWS::Lambda::Permission
-    Properties:
-      FunctionName: !GetAtt LambdaCumulativeReservationMetric.Arn
-      Action: 'lambda:InvokeFunction'
-      Principal: events.amazonaws.com
-      SourceArn: !ImportValue "{{ organization.cfn_name | title }}MonitoringSubaccount-ScheduledRule5minArn"
-
   EventRuleECSTaskStateChange:
     Type: "AWS::Events::Rule"
     Properties:

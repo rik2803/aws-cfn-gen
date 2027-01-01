@@ -9,6 +9,19 @@
 * `p` release: Bugfixes, introduction of new features that can normally
   be used without any interruption or rebuild of resources.
 
+## `0.6.62` (20270101): Remove the ECS cumulative reservation metric Lambda
+
+`ECS` and `ECS2` no longer create the `LambdaCumulativeReservationMetric` Lambda function and its
+invoke permission. The next deploy of an existing stack deletes both, and the metric the function
+publishes is no longer updated.
+
+Before upgrading:
+
+* Check that no alarm or dashboard uses the metric.
+* Remove the function from the targets of the 5 minute schedule rule of the monitoring stack.
+
+The setting `lambda_s3_keys.LambdaCumulativeReservationMetricS3Key` is no longer used.
+
 ## `0.6.46` (20241016): Add object_ownership to S3 bucket options
 
 Setting the option `object_ownership` will set the bucket ACLs on (or off)
