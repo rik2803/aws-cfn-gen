@@ -124,9 +124,8 @@ Resources:
           clusterArn:
             - !GetAtt ECSCluster.Arn
       Targets:
-        - Arn: !ImportValue "{{ organization.cfn_name | title}}MonitoringSubaccount-MonitoringSNSTopic"
+        - Arn: !ImportValue "{{ organization.cfn_name | title}}SecuritySubaccountCloudTrail-AlarmNotificationTopicArn"
           Id: "TargetMonitoringSNSTopic"
-
 
   ContainerInstances:
     Type: AWS::AutoScaling::LaunchConfiguration
