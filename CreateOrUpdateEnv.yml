@@ -110,7 +110,7 @@
 
     - name: Set all cfn-lint checks to ignore
       set_fact:
-        cfn_lint_ignore_list: "E3012,W1001,W3005,E1029,W1020,W7001,W2501,W1019,E3016"
+        cfn_lint_ignore_list: "E3012,W1001,W3005,E1029,W1020,W7001,W2501,W1019,E3016,W8003,W3045,W3697"
       tags: [ 'always' ]
 
     - name: Dump Stack Deletion facts

@@ -1,0 +1,7 @@
+ansible-core>=2.22,<2.23
+jinja2
+boto3
+botocore
+shyaml
+cfn-lint==1.51.1
+packaging
