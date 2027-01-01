@@ -34,6 +34,19 @@ ansible-playbook CreateOrUpdateEnv.yml -e configfile=... -e create_changeset=yes
 - Skip linting with `--skip-tags linter`, or per module with `linter-<module>`. Check the exact tag in the playbook, as some differ from the module name (`linter-cloudwatch`, `linter-secretemanager`).
 - The playbook runs `git describe --tags`, so the checkout needs tags.
 
+### Releasing
+
+`create_release.bash` creates the `vM.m.p` tag and GitHub release from an up-to-date `master` with no uncommitted changes to tracked files. It needs an authenticated `gh`. Notes come from the version's section in `RELEASES.md`, otherwise GitHub generates them.
+
+```bash
+./create_release.bash --dry-run        # preview
+./create_release.bash                  # next patch version
+./create_release.bash M.m.p            # a specific version
+
+# Move an existing tag and release to the current commit; affects anyone pinned to it
+./create_release.bash --recreate M.m.p
+```
+
 ## Architecture
 
 ### Playbook structure
